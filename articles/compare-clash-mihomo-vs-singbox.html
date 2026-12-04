@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clash Meta (Mihomo) vs sing-box：2026开源代理内核深度横评 | 逼哥机场测评</title>
+    <meta name="description" content="2026年主流科学上网代理内核深度横评：全方位对比Clash Meta (Mihomo)与sing-box在协议支持、内存与CPU资源占用、规则集分流效率、软路由适配及多平台GUI客户端生态上的核心差异，助你选出最顺手的代理内核。">
+    <link rel="canonical" href="https://bigejichang.vip/articles/compare-clash-mihomo-vs-singbox">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Clash Meta (Mihomo) vs sing-box：2026开源代理内核深度横评 | 逼哥机场测评">
+    <meta property="og:description" content="2026年主流科学上网代理内核深度横评：全方位对比Clash Meta (Mihomo)与sing-box在协议支持、内存与CPU资源占用、规则集分流效率、软路由适配及多平台GUI客户端生态上的核心差异，助你选出最顺手的代理内核。">
+    <meta property="og:url" content="https://bigejichang.vip/articles/compare-clash-mihomo-vs-singbox">
+    <meta property="og:image" content="https://bigejichang.vip/images/bigejichang_logo.png">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .article-card-main {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            line-height: 1.85;
+        }
+        .article-card-main h1 {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        .article-card-main h2 {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            margin: 28px 0 14px;
+            color: var(--accent-primary);
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 6px;
+        }
+        .article-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            text-align: left;
+        }
+        th {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+        }
+        .tip-box {
+            background: rgba(56, 189, 248, 0.08);
+            border-left: 4px solid var(--accent-primary);
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            margin: 18px 0;
+        }
+        .related-links {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .related-links a {
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+        .related-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="../images/bigejichang_logo.png" alt="逼哥机场测评 Logo" class="sidebar-brand-img">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-title">逼哥机场测评</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="../" class="nav-item">
+                <span class="nav-item-icon">👈</span>
+                <span>返回主页</span>
+            </a>
+            <a href="../rankings" class="nav-item">
+                <span class="nav-item-icon">🏆</span>
+                <span>机场推荐榜</span>
+            </a>
+            <a href="../tutorials" class="nav-item">
+                <span class="nav-item-icon">📖</span>
+                <span>小白新手教程</span>
+            </a>
+            <a href="../wiki" class="nav-item active">
+                <span class="nav-item-icon">🔬</span>
+                <span>科普百科全书</span>
+            </a>
+            <a href="../links" class="nav-item">
+                <span class="nav-item-icon">🔗</span>
+                <span>友情链接</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-bar">
+            <h2>🔬 内核横评 · Clash Meta (Mihomo) vs sing-box</h2>
+            <a href="../wiki" class="btn-sm-ghost">返回百科首页</a>
+        </header>
+
+        <main class="content-body">
+            <article class="article-card-main">
+                <h1>⚙️ Clash Meta (Mihomo) vs sing-box：2026 年两大开源代理内核深度横评</h1>
+                <div class="article-meta">
+                    <span>发布日期：2026-12-05</span>
+                    <span>阅读时间：约 7 分钟 (1500 字)</span>
+                    <span>所属分类：客户端与实战技巧</span>
+                </div>
+
+                <p>在原版 Clash 停止维护之后，2026 年的开源代理工具生态已经高度收敛为两大主力内核：<strong>Clash Meta（现更名为 Mihomo）</strong> 与 <strong>sing-box</strong>。无论是桌面端的 Clash Verge Rev、移动端客户端，还是 OpenWrt 软路由插件，背后大多由这两大内核驱动。</p>
+
+                <h2>一、核心参数与架构全面对比</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>评估维度</th>
+                                <th>Clash Meta (Mihomo)</th>
+                                <th>sing-box</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>配置文件格式</strong></td>
+                                <td>YAML（直观易读，机场原生订阅兼容度极高）</td>
+                                <td>JSON（结构严谨，适合程序自动化生成与二次开发）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>协议支持广度</strong></td>
+                                <td>全面支持 SS/VMess/Trojan/VLESS-Reality/Hysteria2/TUIC</td>
+                                <td>几乎支持全部最新协议，前沿特性跟进速度最快</td>
+                            </tr>
+                            <tr>
+                                <td><strong>内存与性能占用</strong></td>
+                                <td>中等（大规则集下内存占用约 40~80MB）</td>
+                                <td>极低（二进制 <code>.srs</code> 规则集，内存常低于 20~40MB）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>分流与路由能力</strong></td>
+                                <td>支持策略组测速、链式代理、Rule-Provider</td>
+                                <td>路由引擎极度灵活，支持复杂多入站/多出站嵌套</td>
+                            </tr>
+                            <tr>
+                                <td><strong>机场开箱即用度</strong></td>
+                                <td>★★★★★（99% 机场原生提供 Clash 订阅）</td>
+                                <td>★★★★☆（部分需订阅转换或专用客户端适配）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>二、Clash Meta (Mihomo) 的核心优势</h2>
+                <p><strong>1. 无可替代的机场订阅生态：</strong>市面上绝大多数主流机场都直接提供原生 Clash/Mihomo 订阅链接。导入 Clash Verge Rev、FlClash 或 ClashX Meta 后即可一键完成测速组与流媒体分流，几乎零学习成本。</p>
+                <p><strong>2. 策略组面板交互成熟：</strong>配合 Metacubexd 或 Zashboard 面板，可直观查看节点延迟、实时连接与分流命中情况，非常适合日常桌面办公和家庭用户。</p>
+
+                <h2>三、sing-box 的核心优势</h2>
+                <p><strong>1. 极致轻量，软路由与移动端福音：</strong>sing-box 采用编译型二进制规则集（<code>.srs</code>），大幅降低了大规则集加载时的内存峰值，在 128MB/256MB 内存路由器或手机后台常驻场景下优势显著。</p>
+                <p><strong>2. 全平台官方客户端与高自由度：</strong>官方直接维护 iOS、Android、macOS、Windows 全平台客户端，JSON 路由模型支持极细粒度的 TUN 透明代理与多协议链式转发。</p>
+
+                <h2>四、选型决策建议</h2>
+                <div class="tip-box">
+                    <strong>💡 逼哥选型指南：</strong>
+                    <ul style="margin: 8px 0 0 20px;">
+                        <li><strong>普通新手与绝大多数桌面用户</strong>：首选 <strong>Mihomo (Clash Meta) 系客户端</strong>（如 Clash Verge Rev、FlClash），原生兼容机场订阅，开箱即用；</li>
+                        <li><strong>低配 OpenWrt 软路由、Linux 极客与多协议玩家</strong>：首选 <strong>sing-box</strong>（如 HomeProxy、NekoBox），内存开销更低，路由规则更强大。</li>
+                    </ul>
+                </div>
+
+                <div class="related-links">
+                    <strong>📚 延伸阅读：</strong>
+                    <ul style="margin-top: 8px; padding-left: 20px;">
+                        <li><a href="wiki-client-compare">Shadowrocket vs Stash vs sing-box 横评</a></li>
+                        <li><a href="wiki-vless-reality-vs-hysteria2">VLESS-Reality 与 Hysteria 2 深度对比</a></li>
+                        <li><a href="tutorial-clash-verge">Clash Verge 客户端配置教程</a></li>
+                    </ul>
+                </div>
+            </article>
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

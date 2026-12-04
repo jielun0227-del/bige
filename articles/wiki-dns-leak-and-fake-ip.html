@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>代理 DNS 泄漏原理与 Fake-IP 防污染配置全解析 - 逼哥机场测评</title>
+    <meta name="description" content="2026年科学上网DNS防泄漏与Fake-IP技术深度科普：深入解析Redir-Host与Fake-IP两种DNS分流模式的底层差异、运营商DNS劫持与污染原理，并提供Clash与sing-box客户端防DNS泄漏的实战排查与配置方案。">
+    <link rel="canonical" href="https://bigejichang.vip/articles/wiki-dns-leak-and-fake-ip">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="代理 DNS 泄漏原理与 Fake-IP 防污染配置全解析 - 逼哥机场测评">
+    <meta property="og:description" content="2026年科学上网DNS防泄漏与Fake-IP技术深度科普：深入解析Redir-Host与Fake-IP两种DNS分流模式的底层差异、运营商DNS劫持与污染原理，并提供Clash与sing-box客户端防DNS泄漏的实战排查与配置方案。">
+    <meta property="og:url" content="https://bigejichang.vip/articles/wiki-dns-leak-and-fake-ip">
+    <meta property="og:image" content="https://bigejichang.vip/images/bigejichang_logo.png">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .article-card-main {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            line-height: 1.85;
+        }
+        .article-card-main h1 {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        .article-card-main h2 {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            margin: 28px 0 14px;
+            color: var(--accent-primary);
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 6px;
+        }
+        .article-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .concept-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin: 14px 0;
+        }
+        .concept-title {
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 6px;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            text-align: left;
+        }
+        th {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+        }
+        .related-links {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .related-links a {
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+        .related-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="../images/bigejichang_logo.png" alt="逼哥机场测评 Logo" class="sidebar-brand-img">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-title">逼哥机场测评</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="../" class="nav-item">
+                <span class="nav-item-icon">👈</span>
+                <span>返回主页</span>
+            </a>
+            <a href="../rankings" class="nav-item">
+                <span class="nav-item-icon">🏆</span>
+                <span>机场推荐榜</span>
+            </a>
+            <a href="../tutorials" class="nav-item">
+                <span class="nav-item-icon">📖</span>
+                <span>小白新手教程</span>
+            </a>
+            <a href="../wiki" class="nav-item active">
+                <span class="nav-item-icon">🔬</span>
+                <span>科普百科全书</span>
+            </a>
+            <a href="../links" class="nav-item">
+                <span class="nav-item-icon">🔗</span>
+                <span>友情链接</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-bar">
+            <h2>🔬 科普百科 · 代理 DNS 泄漏与 Fake-IP 防污染</h2>
+            <a href="../wiki" class="btn-sm-ghost">返回百科首页</a>
+        </header>
+
+        <main class="content-body">
+            <article class="article-card-main">
+                <h1>🛡️ 代理 DNS 泄漏原理与 Fake-IP 防污染配置全解析</h1>
+                <div class="article-meta">
+                    <span>发布日期：2026-12-05</span>
+                    <span>阅读时间：约 7 分钟 (1400 字)</span>
+                    <span>所属分类：隐私安全与前沿技术</span>
+                </div>
+
+                <p>不少用户在开启科学上网代理后，仍然会遇到<strong>部分海外网站打不开、流媒体提示“所在地区不可用”</strong>，或者在检测网站上看到本地运营商的 DNS 地址。这些现象绝大多数都源于 <strong>DNS 泄漏（DNS Leak）</strong> 或 <strong>本地 DNS 污染</strong>。</p>
+
+                <h2>一、什么是 DNS 泄漏与 DNS 污染？</h2>
+                <div class="concept-card">
+                    <div class="concept-title">⚠️ DNS 污染（抢答劫持）</div>
+                    <p>国内传统明文 UDP 53 端口的 DNS 查询在经过网关时，会被抢先返回一个错误的虚假 IP，导致连接超时或 SSL 证书报错。</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-title">🔍 DNS 泄漏（DNS Leak）</div>
+                    <p>即使代理软件接管了网页流量，但如果域名解析请求仍然悄悄走了本地宽带运营商的 DNS，不仅会暴露访问记录，还会让 Netflix、Disney+、ChatGPT 等服务触发地区风控。</p>
+                </div>
+
+                <h2>二、Redir-Host vs Fake-IP 两种模式深度对比</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>对比维度</th>
+                                <th>Redir-Host 模式</th>
+                                <th>Fake-IP 模式</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>工作机制</strong></td>
+                                <td>先等待真实 DNS 返回 IP，再按规则决定直连或代理</td>
+                                <td>立即返回保留段虚拟 IP（如 <code>198.18.0.x</code>），连接时由远端节点解析域名</td>
+                            </tr>
+                            <tr>
+                                <td><strong>首包访问延迟</strong></td>
+                                <td>较高（需多经历一次本地 DNS 往返等待）</td>
+                                <td>极低（几乎零 DNS 等待，网页秒开感强）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>防 DNS 泄漏能力</strong></td>
+                                <td>依赖本地分流配置，配置不当易泄漏</td>
+                                <td>极强（被代理域名的真实解析完全发生在海外落地节点）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>兼容与副作用</strong></td>
+                                <td>兼容性最好，不影响局域网设备与网银</td>
+                                <td>极少数依赖真实 IP 校验的软件需加入 <code>fake-ip-filter</code> 白名单</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>三、如何快速检测与排查 DNS 泄漏？</h2>
+                <ul>
+                    <li><strong>在线检测</strong>：开启规则模式后，访问 ipleak.net 或 browserleaks.com/dns 查看 DNS 出口归属地。</li>
+                    <li><strong>判断标准</strong>：若列表中仅出现代理节点所在地区或加密公共 DNS，则无泄漏；若出现国内省市级运营商 DNS，则存在泄漏。</li>
+                    <li><strong>关闭浏览器安全 DNS</strong>：Chrome/Edge 自带的 DoH 有时会绕过系统代理，建议在排查时先关闭。</li>
+                    <li><strong>排查 IPv6 泄漏</strong>：若机场节点不支持 IPv6，建议在代理客户端中统一接管或关闭 IPv6 解析。</li>
+                </ul>
+
+                <h2>四、实战配置建议</h2>
+                <p>日常冲浪与观看 4K 流媒体时，推荐开启 <strong>Fake-IP + DoH/DoT 加密上游 DNS</strong>，并将 <code>*.lan</code>、<code>*.local</code>、NTP 时间服务器及游戏平台域名加入 <code>fake-ip-filter</code> 白名单，兼顾速度、隐私与兼容性。</p>
+
+                <div class="related-links">
+                    <strong>📚 延伸阅读：</strong>
+                    <ul style="margin-top: 8px; padding-left: 20px;">
+                        <li><a href="clash-split-guide">Clash 全局、规则与直连分流配置全指南</a></li>
+                        <li><a href="wiki-privacy-protection">如何真正保护个人上网隐私</a></li>
+                        <li><a href="wiki-native-ip">家宽原生 IP 和机房 IP 有什么区别？</a></li>
+                    </ul>
+                </div>
+            </article>
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
