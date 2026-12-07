@@ -6,6 +6,7 @@
     <title>机场测速完全指南与延迟丢包测试 - 逼哥机场测评</title>
     <meta name="description" content="2026年代理机场节点测速终极全攻略：教你告别单一的盲目测速图，掌握使用Stash/Clash内置测速、Speedtest单线程/多线程测速与PingInfo延迟丢包监测的专业方法。聚焦晚高峰真实带宽压测，客观评估机场服务质量，避免被虚假测速忽悠。">
     <link rel="canonical" href="https://bigejichang.vip/articles/wiki-speedtest-guide">
+    <link rel="alternate" type="application/rss+xml" title="逼哥机场测评 RSS" href="https://bigejichang.vip/rss.xml">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:type" content="website">
     <meta property="og:title" content="机场测速完全指南与延迟丢包测试 - 逼哥机场测评">
@@ -20,13 +21,65 @@
         .article-meta { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); display: flex; gap: 16px; }
         .step-box { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 16px; margin: 14px 0; }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "机场测速完全指南与延迟丢包测试",
+      "description": "2026年代理机场节点测速终极全攻略：教你告别单一的盲目测速图，掌握使用Stash/Clash内置测速、Speedtest单线程/多线程测速与PingInfo延迟丢包监测的专业方法。聚焦晚高峰真实带宽压测，客观评估机场服务质量，避免被虚假测速忽悠。",
+      "url": "https://bigejichang.vip/articles/wiki-speedtest-guide",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Organization",
+        "name": "逼哥机场测评编辑组",
+        "url": "https://bigejichang.vip/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "逼哥机场测评",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bigejichang.vip/images/bigejichang_logo.png"
+        }
+      },
+      "image": "https://bigejichang.vip/images/bigejichang_logo.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://bigejichang.vip/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "客户端与实战教程",
+          "item": "https://bigejichang.vip/tutorials"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "机场测速完全指南与延迟丢包测试",
+          "item": "https://bigejichang.vip/articles/wiki-speedtest-guide"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
 <div class="app-layout">
     <aside class="sidebar">
         <div class="sidebar-header">
-            <img src="../images/bigejichang_logo.png" alt=" Logo" class="sidebar-brand-img">
+            <img loading="lazy" src="../images/bigejichang_logo.png" alt=" Logo" class="sidebar-brand-img">
             <div class="sidebar-brand">
                 <div class="sidebar-brand-title">逼哥机场测评</div>
             </div>
@@ -86,6 +139,17 @@
                 <div style="margin-top: 32px; padding-top: 16px; border-top: 1px dashed var(--border-color);">
                     <a href="../wiki" class="btn-sm-primary">← 返回科普百科目录</a>
                 </div>
+            
+                <section class="related-links" aria-label="延伸阅读与上下游专题" style="margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                    <h2 style="font-size: 1.1rem; margin: 0 0 12px; border: none; padding: 0;">📚 相关专题与延伸阅读</h2>
+                    <ul style="margin: 0; padding-left: 20px; line-height: 1.9;">
+                        <li><a href="../tutorials" style="color: var(--accent-primary); text-decoration: none;">📖 返回全平台客户端配置教程中心</a></li>
+                        <li><a href="compare-clash-mihomo-vs-singbox" style="color: var(--accent-primary); text-decoration: none;">⚙️ Clash Meta (Mihomo) vs sing-box 两大内核横评</a></li>
+                        <li><a href="wiki-dns-leak-and-fake-ip" style="color: var(--accent-primary); text-decoration: none;">🛡️ 代理 DNS 泄漏原理与 Fake-IP 防污染配置</a></li>
+                        <li><a href="../rankings" style="color: var(--accent-primary); text-decoration: none;">🏆 查看 2026 机场推荐榜与实测复核记录</a></li>
+                    </ul>
+                    <p style="margin-top: 12px; font-size: 0.78rem; color: var(--text-muted);">最后复核与结构化更新：2026-12-07 · 逼哥机场测评编辑组</p>
+                </section>
             </article>
         </main>
     </div>
